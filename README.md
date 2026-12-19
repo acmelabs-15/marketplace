@@ -20,7 +20,7 @@ repository.
 |---|---|
 | [brain](https://github.com/acmelabs-15/brain) | A development lifecycle for coding agents: agent-skills wrapped with a glossary, plain talk, and one question at a time. For Claude Code, Codex, Gemini CLI and Antigravity CLI. |
 | [jev-gate](https://github.com/acmelabs-15/jev-gate) | A PreToolUse gate: Jev scores each side-effecting tool call for destructive, exfiltration, secrets and off-task risk. Shadow mode logs only. For Claude Code only. |
-| [todo](https://github.com/acmelabs-15/todos) | Keeps a to-do list as two linked claude.ai artifacts: a doc for agents and an interactive page for people. For Claude Code and the Claude app only. |
+| [todos](https://github.com/acmelabs-15/todos) | Keeps a to-do list as one interactive claude.ai page that you and Claude both change, in any chat or by voice. For Claude Code and the Claude app only. |
 
 ### Retired
 

@@ -57,8 +57,8 @@
       }
     },
     {
-      "name": "todo",
-      "description": "Keeps a to-do list as two linked claude.ai artifacts: a doc for agents and an interactive page for people.",
+      "name": "todos",
+      "description": "Keeps a to-do list as one interactive claude.ai page that you and Claude both change, in any chat or by voice.",
       "author": {
         "name": "Peter Kloss",
         "email": "pkloss@gmail.com"
@@ -67,10 +67,9 @@
       "repository": "https://github.com/acmelabs-15/todos",
       "keywords": [
         "skills",
-        "todo",
+        "todos",
         "to-do-list",
         "artifacts",
-        "claude-docs",
         "claude-code"
       ],
       "source": {
