@@ -20,6 +20,7 @@ repository.
 |---|---|
 | [brain](https://github.com/acmelabs-15/brain) | A development lifecycle for coding agents: agent-skills wrapped with a glossary, plain talk, and one question at a time. For Claude Code, Codex, Gemini CLI and Antigravity CLI. |
 | [jev-gate](https://github.com/acmelabs-15/jev-gate) | A PreToolUse gate: Jev scores each side-effecting tool call for destructive, exfiltration, secrets and off-task risk. Shadow mode logs only. For Claude Code only. |
+| [todo](https://github.com/acmelabs-15/todos) | Keeps a to-do list as two linked claude.ai artifacts: a doc for agents and an interactive page for people. For Claude Code and the Claude app only. |
 
 ### Retired
 
@@ -43,6 +44,15 @@ Both name the plugin the same way:
 ```json
 { "source": "url", "url": "https://github.com/acmelabs-15/brain.git", "ref": "latest" }
 ```
+
+A plugin that is one folder of its repository names that folder too:
+
+```json
+{ "source": "git-subdir", "url": "https://github.com/acmelabs-15/todos.git", "path": "plugin", "ref": "latest" }
+```
+
+Claude Code installs the npm packages of a plugin whose root has a `package.json` and a lockfile, also the ones for
+development. A folder without them keeps an install small.
 
 The URL is written out in full rather than as `owner/repo` shorthand. Claude Code resolves that
 shorthand to an SSH remote, which fails on a machine with no key loaded.
