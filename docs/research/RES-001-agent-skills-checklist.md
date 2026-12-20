@@ -1,6 +1,7 @@
 ---
 id: RES-001
-status: in-progress # in-progress | resolved
+status: resolved # in-progress | resolved
+outcome: answered
 kind: research
 from: user
 date: 2026-12-20
@@ -8,10 +9,10 @@ date: 2026-12-20
 # RES-001: Agent skills checklist
 
 ## Question
-What rules and writing patterns does a skill need to meet the agent-skills standard? The source is `addyosmani/agent-skills` at `main`, commit `6d9652ef3c1d10676d2bd61284e66c86cd3c6b41` (2026-12-19). This checklist is the bar for the skill in `.claude/skills/` of this repository.
+What rules and writing patterns does a skill need to meet the agent-skills standard? The source is `addyosmani/agent-skills` at `main`, commit `6d9652ef3c1d10676d2bd61284e66c86cd3c6b41` (2026-12-19). This checklist is the bar for the skill in `.agents/skills/` of this repository.
 
 ## Answer
-<written when the pattern half is in>
+One checklist holds the bar: 52 rules (R01-R52) from the four agent-skills documents, with the validator where it makes a rule exact, and 83 patterns (P1.1-P12.9) from the 26 skills. Each item names its source file and line. The rules cover frontmatter, the six standard sections, size and supporting files, and evals. The patterns cover how the skills are written: section order, step form, rationalization and red-flag style, Verification groups, tone and eval wording. Where a pattern and a rule disagree, the rule wins; where agent-skills and this repository disagree, this repository wins (DEC-001, DEC-002).
 
 ## Findings
 - agent-skills states its skill rules in four documents: `docs/skill-anatomy.md` (SA), `evals/README.md` (EV), `CONTRIBUTING.md` (CO) and `AGENTS.md` (AG). Source: https://github.com/addyosmani/agent-skills at 6d9652ef, checked 2026-12-20.
@@ -880,4 +881,4 @@ Measured over all 26 case files: 112 positive triggers (3–7 per skill), 58 neg
 - None yet.
 
 ## Next action
-Add the pattern half from the 26 skills, then write the Answer.
+None.
