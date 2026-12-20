@@ -1,5 +1,11 @@
 # @acmelabs/marketplace
 
+## 0.1.2
+
+### Patch Changes
+
+- [#9](https://github.com/acmelabs-15/marketplace/pull/9) [`d76a4db`](https://github.com/acmelabs-15/marketplace/commit/d76a4db7aa75f05e2d6168375e549fbb626f7646) - publishing-plugins: rule 5 gives the install command, `claude plugin install marketplace@acmelabs --scope project`, because the settings lines turn the plugin on but do not install it.
+
 ## 0.1.1
 
 ### Patch Changes
