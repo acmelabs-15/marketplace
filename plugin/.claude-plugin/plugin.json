@@ -1,6 +1,6 @@
 {
   "name": "marketplace",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Rules and steps for an ACMElabs plugin: keep its repository a plugin only, try a branch, get listed in the ACMElabs marketplace, and retire it.",
   "author": {
     "name": "Peter Kloss",
