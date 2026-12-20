@@ -1,0 +1,17 @@
+# The format of the ACMElabs repositories: Ultracite's Oxfmt preset, with lines of 100 and a
+# comma after the last item. `bun fmt` reads it.
+[fmt]
+printWidth = 100
+trailingComma = "all"
+sortPackageJson = true
+ignorePatterns = [
+  # The words of the skill, the README and the records.
+  "**/*.md",
+  # Eval fixtures are copies of other repositories' files, kept as they are.
+  "evals/fixtures/**",
+]
+
+[fmt.sortImports]
+ignoreCase = true
+newlinesBetween = true
+order = "asc"

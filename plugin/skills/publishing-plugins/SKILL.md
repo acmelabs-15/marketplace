@@ -39,7 +39,7 @@ Every ACMElabs plugin repository follows these rules. Check them when you work i
 }
 ```
 
-The `marketplace` plugin itself is the one exception to rules 1 and 3. It lives in `plugin/` of the marketplace repository, and both registry files list it with a relative path. It has no `latest` tag: a change to it reaches users when `version` in both of its plugin manifests goes up (marketplace DEC-003).
+The `marketplace` plugin itself is the one exception to rules 1 and 3. It lives in `plugin/` of the marketplace repository, and both registry files list it with a relative path. It has no `latest` tag: a change to it reaches users when its version goes up, and a changeset raises it (marketplace DEC-003, DEC-005).
 
 ## Choose the Task
 
@@ -124,7 +124,7 @@ Add one entry to the registry file of each host that has a plugin manifest in St
 | `.claude-plugin/marketplace.json` | Claude Code | `name`, `description`, `author`, `homepage`, `repository`, `keywords`, `source` |
 | `.agents/plugins/marketplace.json` | Codex | `name`, `description`, `source`, `keywords` |
 
-Copy the fields and their order from an entry that is already there, so that all entries read alike. `name` is the name in the plugin manifest. `description` is one sentence, the same in both files. In `.claude-plugin/marketplace.json`, `homepage` and `repository` are the plugin repository URL without `.git`. For a change to the `marketplace` plugin itself, raise `version` in both of its plugin manifests instead; its entries keep `./plugin`.
+Copy the fields and their order from an entry that is already there, so that all entries read alike. `name` is the name in the plugin manifest. `description` is one sentence, the same in both files. In `.claude-plugin/marketplace.json`, `homepage` and `repository` are the plugin repository URL without `.git`. For a change to the `marketplace` plugin itself, add a changeset instead (`bun run changeset` in the marketplace repository). The release workflow then raises the version in both of its plugin manifests; its entries keep `./plugin`.
 
 ### Step 5: Add the plugin to the README
 
@@ -231,7 +231,7 @@ Do these steps in a clone of the marketplace repository (Step 1 of Adding a Plug
 - A plugin in a registry file with no row in **Plugins**, or the reverse
 - A retired plugin with no `null` in `renames`, or with no row in **Retired**
 - A commit in the marketplace repository for a release of a plugin that lives in its own repository
-- A change to `plugin/` of the marketplace repository with no raise of `version` in both of its plugin manifests
+- A change to `plugin/` of the marketplace repository with no changeset in `.changeset/`, or a `version` raised by hand
 - A plugin folder with a `package.json` and a lockfile, in a plugin repository other than brain
 - A Codex session after a branch try that still uses the local marketplace
 
@@ -253,7 +253,7 @@ After adding or changing a plugin:
 - [ ] Each entry has the fields and the order of the entries already in its file; `homepage` and `repository` have no `.git`.
 - [ ] The `name` and `description` are the same in both registry files, and the README row starts with that description.
 - [ ] `claude plugin validate . --strict` and `jq empty .agents/plugins/marketplace.json` exit 0 in the marketplace repository.
-- [ ] For a change to `plugin/` of the marketplace repository: `git diff main -- plugin/.claude-plugin/plugin.json plugin/.codex-plugin/plugin.json` shows a higher `version` in both files.
+- [ ] For a change to `plugin/` of the marketplace repository: `git diff main --name-only -- .changeset` shows a new changeset, and `bun run check` passes.
 - [ ] After the merge, `claude plugin install <name>@acmelabs` (and `codex plugin add <name>@acmelabs` for Codex) installs the plugin. Before the merge, report this check as open.
 
 After retiring a plugin:

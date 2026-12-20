@@ -1,0 +1,21 @@
+# The types, lint, format and tests are the organization's shared checks.
+# This is what they leave out: Claude Code's own check of the registry file and of the
+# marketplace plugin, which needs `claude`.
+name: Plugin
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.5.0"
+      - run: bun install --frozen-lockfile
+      - run: bun add -g @anthropic-ai/claude-code
+      - run: bun run validate

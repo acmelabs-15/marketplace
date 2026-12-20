@@ -87,8 +87,9 @@ brain did:
 ```
 
 So it follows this repo, not a `latest` tag. Claude Code keeps its cached copy until the
-plugin's `version` changes (RES-004), so raise `version` in both manifests under `plugin/` with
-each change to it. To try a change before the merge, run `claude --plugin-dir plugin`.
+plugin's version changes (RES-004). A change to `plugin/` gets a changeset, and the release
+workflow raises the version in both manifests ([.changeset/README.md](.changeset/README.md),
+DEC-005). To try a change before the merge, run `claude --plugin-dir plugin`.
 
 This repo's `.claude/settings.json` turns on brain and the marketplace plugin for Claude Code.
 Install them once in each clone:
@@ -98,9 +99,21 @@ claude plugin install brain@acmelabs --scope project
 claude plugin install marketplace@acmelabs --scope project
 ```
 
+### Check the repo
+
+```bash
+bun install
+bun run check
+bun run validate
+```
+
+`check` runs the types, lint, format, tests and the version sync check; the organization's
+shared checks run the same on each pull request. `validate` runs `claude plugin validate` on the
+Claude Code registry file and on `plugin/`, and parses the Codex registry file.
+
 ### Check the skill
 
-This repo has no toolchain, so the skill's checks run with the
+The skill's evals run with the
 [agent-skills](https://github.com/addyosmani/agent-skills) scripts at commit `6d9652ef`
 (DEC-001). They need Node.js:
 
