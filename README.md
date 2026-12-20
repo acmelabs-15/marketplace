@@ -19,16 +19,18 @@ repository.
 | Plugin | What it does |
 |---|---|
 | [brain](https://github.com/acmelabs-15/brain) | A development lifecycle for coding agents: agent-skills wrapped with a glossary, plain talk, and one question at a time. For Claude Code, Codex, Gemini CLI and Antigravity CLI. |
-| [jev-gate](https://github.com/acmelabs-15/jev-gate) | A PreToolUse gate: Jev scores each side-effecting tool call for destructive, exfiltration, secrets and off-task risk. Shadow mode logs only. For Claude Code only. |
 | [todos](https://github.com/acmelabs-15/todos) | Keeps a to-do list as one interactive claude.ai page that you and Claude both change, in any chat or by voice. For Claude Code and the Claude app only. |
 
 ### Retired
 
-[ask-user-question](https://github.com/acmelabs-15/ask-user-question) was retired on
-2026-10-28. Its skill ships in brain from v0.7.0, under the same name. Neither registry
-lists it now. Claude Code's `renames` map in `.claude-plugin/marketplace.json` names it
-`null`, so a user who still has it enabled sees that it was removed. Its repository says how
-to move to brain.
+| Plugin | Retired on | Instead |
+|---|---|---|
+| ask-user-question | 2026-10-28 | Its skill ships in brain from v0.7.0, under the same name. |
+| jev-gate | 2026-12-19 | Nothing replaces it. |
+
+Neither registry lists them, and their repositories are gone. Claude Code's `renames` map in
+`.claude-plugin/marketplace.json` names each one `null`, so a user who still has it enabled sees
+that it was removed.
 
 ## How this repo works
 

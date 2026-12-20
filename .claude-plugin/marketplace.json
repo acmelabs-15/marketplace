@@ -34,29 +34,6 @@
       }
     },
     {
-      "name": "jev-gate",
-      "description": "A PreToolUse gate: Jev scores each side-effecting tool call for destructive, exfiltration, secrets and off-task risk. Shadow mode logs only.",
-      "author": {
-        "name": "Peter Kloss",
-        "email": "pkloss@gmail.com"
-      },
-      "homepage": "https://github.com/acmelabs-15/jev-gate",
-      "repository": "https://github.com/acmelabs-15/jev-gate",
-      "keywords": [
-        "hooks",
-        "pretooluse",
-        "guardrail",
-        "jev",
-        "typesafe",
-        "claude-code"
-      ],
-      "source": {
-        "source": "url",
-        "url": "https://github.com/acmelabs-15/jev-gate.git",
-        "ref": "latest"
-      }
-    },
-    {
       "name": "todos",
       "description": "Keeps a to-do list as one interactive claude.ai page that you and Claude both change, in any chat or by voice.",
       "author": {
@@ -81,6 +58,7 @@
     }
   ],
   "renames": {
-    "ask-user-question": null
+    "ask-user-question": null,
+    "jev-gate": null
   }
 }
