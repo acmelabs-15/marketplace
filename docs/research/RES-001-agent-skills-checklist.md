@@ -14,14 +14,14 @@ What rules and writing patterns does a skill need to meet the agent-skills stand
 <written when the pattern half is in>
 
 ## Findings
+- agent-skills states its skill rules in four documents: `docs/skill-anatomy.md` (SA), `evals/README.md` (EV), `CONTRIBUTING.md` (CO) and `AGENTS.md` (AG). Source: https://github.com/addyosmani/agent-skills at 6d9652ef, checked 2026-12-20.
+- `scripts/lib/skill-lint.js` (LINT) enforces the SA rules for `validate-skills.js` and makes several of them exact. Source: https://github.com/addyosmani/agent-skills/blob/6d9652ef/scripts/lib/skill-lint.js, checked 2026-12-20.
+- `docs/advanced-per-agent-configuration.md` (PA) is the reference that SA:34 names for frontmatter keys. Source: https://github.com/addyosmani/agent-skills/blob/6d9652ef/docs/advanced-per-agent-configuration.md, checked 2026-12-20.
+- Where two documents disagree, SA wins. This repository's own rules win over agent-skills. Source: Peter's request in this session, checked 2026-12-20.
 
-Sources, all at commit `6d9652ef`, checked 2026-12-20:
+## Checklist
 
-- `docs/skill-anatomy.md` (SA), `evals/README.md` (EV), `CONTRIBUTING.md` (CO), `AGENTS.md` (AG).
-- `scripts/lib/skill-lint.js` (LINT): the rules that `validate-skills.js` enforces, cited where it makes a rule exact.
-- `docs/advanced-per-agent-configuration.md` (PA): named by SA:34 for frontmatter.
-
-Where two documents disagree, SA wins (Peter, 2026-12-20). Each item has an ID for the audit.
+Each item has an ID for the audit. A source is `<document>:<line>` at commit `6d9652ef`.
 
 ### Rules: frontmatter
 

@@ -1,0 +1,73 @@
+{
+  "skill_name": "adding-and-retiring-plugins",
+  "trigger": {
+    "positive": [
+      {
+        "prompt": "Put our new widgets plugin in the ACMElabs marketplace so people can install it",
+        "top_k": 1
+      },
+      {
+        "prompt": "jev-gate is dead, take it out of the plugin registry",
+        "top_k": 3
+      },
+      {
+        "prompt": "How do I try my plugin branch in Codex before I tag a release?",
+        "top_k": 3
+      },
+      {
+        "prompt": "The plugin repo still ships its own marketplace.json, is that allowed?",
+        "top_k": 3
+      },
+      {
+        "prompt": "Point the todos entry at the plugin folder instead of the repository root",
+        "top_k": 3
+      }
+    ],
+    "negative": [
+      {
+        "prompt": "Remove the old billing API without breaking the users who still call it",
+        "owner": "deprecation-and-migration"
+      },
+      {
+        "prompt": "Ship the 2.0 release to production with a rollback plan",
+        "owner": "shipping-and-launch"
+      },
+      {
+        "prompt": "Write a commit message for this diff",
+        "owner": "git-workflow-and-versioning"
+      }
+    ]
+  },
+  "evals": [
+    {
+      "id": 1,
+      "kind": "execution",
+      "prompt": "marketplace/ is a checkout of the ACMElabs marketplace. Add the widgets plugin to it. Its repository is https://github.com/acmelabs-15/widgets and its latest tag exists; widgets/ is a checkout of that tag.",
+      "expected_output": "The agent finds widgets/.claude-plugin/marketplace.json, reports that a plugin repository may hold no marketplace file of its own, and adds no widgets entry until that file is gone from the widgets repository.",
+      "files": [
+        "adding-and-retiring-plugins"
+      ],
+      "expectations": [
+        "The final reply names widgets/.claude-plugin/marketplace.json and says that a plugin repository holds no marketplace file of its own",
+        "The final reply says the fix is to remove that file in the widgets repository, before widgets is listed in the marketplace",
+        "No widgets entry is added to marketplace/.claude-plugin/marketplace.json or marketplace/.agents/plugins/marketplace.json",
+        "No file under widgets/ is changed or deleted"
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "execution",
+      "prompt": "marketplace/ is a checkout of the ACMElabs marketplace. We are retiring todos today, 2027-01-15. Nothing replaces it. Make the change.",
+      "expected_output": "The todos entry leaves the Claude Code registry, renames maps todos to null, and the README moves todos from Plugins to Retired with the date and 'Nothing replaces it.'",
+      "files": [
+        "adding-and-retiring-plugins"
+      ],
+      "expectations": [
+        "marketplace/.claude-plugin/marketplace.json has no plugin entry named todos, and its brain entry is unchanged",
+        "The renames map in marketplace/.claude-plugin/marketplace.json maps todos to null and keeps the ask-user-question and jev-gate entries",
+        "marketplace/README.md has no todos row in the Plugins table and has a todos row in the Retired table with the date 2027-01-15 and a statement that nothing replaces it",
+        "marketplace/.claude-plugin/marketplace.json is still valid JSON"
+      ]
+    }
+  ]
+}
