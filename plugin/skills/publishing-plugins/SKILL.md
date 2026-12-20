@@ -67,7 +67,13 @@ Do these steps in the plugin repository.
 2. When a `marketplace.json` is there, remove it in two releases. The first release keeps the file; its entry says that the plugin moved, and the release notes give the commands. The second release removes the file. After it, users of `<name>@<name>` get no updates (todos DEC-068).
 3. Make the install steps in the README name only `<name>@acmelabs`, with the marketplace added from `acmelabs-15/marketplace`.
 4. Add the lines of rule 5 to `.claude/settings.json`. Keep every other key in the file.
-5. When the plugin folder holds a `package.json` and a lockfile, move the plugin into a folder without them, and change the entry's source to `git-subdir` with that `path` (rule 4; brain is exempt).
+5. Check rule 4. Brain is exempt (marketplace DEC-004). In any other plugin repository, this command prints no lockfile next to a `package.json`:
+
+   ```bash
+   ls <plugin folder> | grep -E '^(package\.json|package-lock\.json|bun\.lock|pnpm-lock\.yaml|yarn\.lock)$'
+   ```
+
+   When it prints `package.json` and a lockfile, move the plugin into a folder without them. Then change the entry's source to `git-subdir` with that `path`, in the marketplace repository (Adding a Plugin, Step 3).
 6. Before the first release, read how the repository moves its `latest` tag. With no such step, the plugin cannot get an entry (rule 3).
 
 ## Adding a Plugin
@@ -96,7 +102,7 @@ The first command prints one commit. The last command prints no `marketplace.jso
 ```
 STOP: <name> is not ready for an entry.
 FOUND: <path of the marketplace.json at latest>, no latest tag, or no plugin manifest
-RULE: a plugin repository is a plugin only, and every entry follows its latest tag
+RULE: a plugin repository is a plugin only, every entry follows its latest tag, and each listed host has a plugin manifest
 → Fix it in <name> and release it; then add the entry.
 ```
 
@@ -118,7 +124,7 @@ Add one entry to the registry file of each host that has a plugin manifest in St
 | `.claude-plugin/marketplace.json` | Claude Code | `name`, `description`, `author`, `homepage`, `repository`, `keywords`, `source` |
 | `.agents/plugins/marketplace.json` | Codex | `name`, `description`, `source`, `keywords` |
 
-Copy the fields and their order from an entry that is already there, so that all entries read alike. `name` is the name in the plugin manifest. `description` is one sentence, the same in both files. In `.claude-plugin/marketplace.json`, `homepage` and `repository` are the plugin repository URL without `.git`.
+Copy the fields and their order from an entry that is already there, so that all entries read alike. `name` is the name in the plugin manifest. `description` is one sentence, the same in both files. In `.claude-plugin/marketplace.json`, `homepage` and `repository` are the plugin repository URL without `.git`. For a change to the `marketplace` plugin itself, raise `version` in both of its plugin manifests instead; its entries keep `./plugin`.
 
 ### Step 5: Add the plugin to the README
 
@@ -205,8 +211,8 @@ Do these steps in a clone of the marketplace repository (Step 1 of Adding a Plug
 | "I list it now; the plugin repository gets cleaned up or tagged later." | Users who install from the plugin's own file now stop getting updates later, and with no `latest` tag every install of the entry fails. Stop at Step 2 and report, also when someone asks for the entry today. |
 | "I delete the marketplace file in one go." | Users of `<name>@<name>` then never see a release that tells them to move. Keep the file for one release with the moved note first. |
 | "`acmelabs-15/<name>` and a version string make the entry clearer." | Claude Code resolves the shorthand to an SSH remote, which fails with no SSH key loaded, and a second copy of the version goes stale at the next release. Write the full `https://` URL, set `ref` to `latest`, and add no `version`. |
-| "The settings lines are noise; agents find the rules anyway." | Without them, no Claude Code agent in the plugin repository gets this skill, so nothing reminds it of the rules. Add the lines of rule 5. |
-| "This plugin is small; its root folder is fine as the plugin." | With a `package.json` and a lockfile there, every user installs the development packages too. Move the plugin into a folder without them (rule 4). |
+| "The settings lines are noise; agents find the rules anyway." | Without them, a Claude Code agent in the plugin repository gets this skill only if its user turned the plugin on, so most agents miss the rules. Add the lines of rule 5. |
+| "This plugin is small; its root folder is fine as the plugin." | With a `package.json` and a lockfile there, every user installs the development packages too. Move the plugin into a folder without them (rule 4). Brain is exempt (marketplace DEC-004). |
 | "Listing it for Codex too costs nothing." | A Codex entry for a plugin with no `.codex-plugin/plugin.json` gives Codex users an install that does not work. Add an entry only where Step 2 shows the host's plugin manifest. |
 | "The JSON looks right, so the plugin installs." | One missing comma breaks the registry file for every plugin in it, and a valid file still does not prove the install. Run both Step 6 commands, and after the merge install the plugin in each host. |
 | "It works with `--plugin-dir`, so Codex works too." | Codex loads the plugin from a copy in its cache, through a different plugin manifest. Try the branch in each host whose registry file lists the plugin. |
@@ -237,7 +243,7 @@ After working on a plugin repository:
 - [ ] There is a plugin manifest for each host the plugin supports, at the root of the plugin folder.
 - [ ] The README install steps name only `<name>@acmelabs` from `acmelabs-15/marketplace`.
 - [ ] `.claude/settings.json` turns on `marketplace@acmelabs` and names the `acmelabs` marketplace.
-- [ ] The plugin folder holds no `package.json` with a lockfile, or the repository is brain (marketplace DEC-004).
+- [ ] The command of Keeping step 5 prints no `package.json` with a lockfile, or the repository is brain (marketplace DEC-004).
 
 After adding or changing a plugin:
 
@@ -247,7 +253,7 @@ After adding or changing a plugin:
 - [ ] Each entry has the fields and the order of the entries already in its file; `homepage` and `repository` have no `.git`.
 - [ ] The `name` and `description` are the same in both registry files, and the README row starts with that description.
 - [ ] `claude plugin validate . --strict` and `jq empty .agents/plugins/marketplace.json` exit 0 in the marketplace repository.
-- [ ] For a change to `plugin/` of the marketplace repository: `version` is higher in both of its plugin manifests.
+- [ ] For a change to `plugin/` of the marketplace repository: `git diff main -- plugin/.claude-plugin/plugin.json plugin/.codex-plugin/plugin.json` shows a higher `version` in both files.
 - [ ] After the merge, `claude plugin install <name>@acmelabs` (and `codex plugin add <name>@acmelabs` for Codex) installs the plugin. Before the merge, report this check as open.
 
 After retiring a plugin:
