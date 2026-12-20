@@ -7,7 +7,7 @@ description: "Adds a plugin to the ACMElabs marketplace or retires one, with the
 
 ## Overview
 
-This repository is the one registry that lists the ACMElabs plugins for Claude Code and Codex. Each plugin lives in its own repository and installs only as `<name>@acmelabs`. A wrong entry breaks the install for every user, and a plugin repository with its own marketplace file gives users a second install name that this registry cannot update.
+Every ACMElabs plugin installs only as `<name>@acmelabs`, from the registry files in this repository, and its own repository is a plugin only. A wrong entry breaks the install for every user, and a plugin repository with a marketplace file of its own gives users a second install name that stops getting updates.
 
 ## When to Use
 
@@ -29,6 +29,16 @@ Every ACMElabs plugin repository follows these rules. Check them before you add 
 4. **A plugin with npm packages for development uses a plugin folder.** Claude Code installs the npm packages of a plugin whose root has a `package.json` and a lockfile, also the ones for development. A plugin folder without them keeps the install small.
 
 A plugin repository that still has its own marketplace file moves in its own repository first. Todos did it in two steps (DEC-068): one release with the file still there, whose entry tells `<name>@<name>` users how to move; then a release without the file. Users of `<name>@<name>` get no updates after the file goes.
+
+## Choose the Branch
+
+```
+What do you change?
+    ├── A new plugin, or an entry → Adding a Plugin
+    │       └── Step 1 finds a marketplace.json, or no latest tag → stop: the fix goes in the plugin repository
+    ├── A branch to try before its release → Trying a Branch Before a Release
+    └── A plugin that goes away → Retiring a Plugin
+```
 
 ## Adding a Plugin
 
@@ -62,7 +72,7 @@ Add one entry to each registry file whose host the plugin supports, that is, eac
 | `.claude-plugin/marketplace.json` | Claude Code | `name`, `description`, `author`, `homepage`, `repository`, `keywords`, `source` |
 | `.agents/plugins/marketplace.json` | Codex | `name`, `description`, `source`, `keywords` |
 
-Copy the shape of an entry that is already there. `name` is the name in the plugin's `plugin.json`. `description` is one sentence, the same in both files. In `.claude-plugin/marketplace.json`, `homepage` and `repository` are the repository URL without `.git`. If the plugin's name is in `renames`, remove it from there.
+Copy the shape of an entry that is already there. `name` is the name in the plugin's `plugin.json`. `description` is one sentence, the same in both files. In `.claude-plugin/marketplace.json`, `homepage` and `repository` are the repository URL without `.git`.
 
 ### Step 4: Add the plugin to the README
 
@@ -118,31 +128,43 @@ Codex refuses a second marketplace with the name `acmelabs`, so the commands rem
 
 | Rationalization | Reality |
 |---|---|
-| "The plugin's own marketplace file is a useful fallback." | It gives users a second install name. Each release then syncs two more files, and brain's statusline ignores the project settings under `brain@brain` (RES-318). DEC-222 and DEC-068 removed it. |
-| "`acmelabs-15/<name>` is shorter and works on my machine." | Claude Code resolves it to an SSH remote. It fails for every user with no SSH key loaded. |
-| "A version string tells users what they get." | The `latest` tag decides what installs. A second copy of the version goes stale at the next release. |
-| "Listing it for Codex too costs nothing." | A Codex entry for a plugin with no `.codex-plugin/plugin.json` gives Codex users an install that does not work. |
-| "The tag comes with the first release; list the plugin now." | With no `latest` tag, every install of the entry fails. |
-| "A retired plugin only needs its entry removed." | Without `"<name>": null` in `renames`, a user who has it enabled gets no message that it was removed. |
-| "The README can wait." | The README is how people find the plugins. An entry with no row, or a row with no entry, tells them something false. |
+| "The plugin's own marketplace file is a useful fallback." | It gives users a second install name, and each release syncs two more files. Brain's statusline also ignores the project settings under `brain@brain` (RES-318). Remove the file in the plugin repository, as DEC-222 and DEC-068 did. |
+| "I list it now; the plugin repository gets cleaned up later." | Users who install from the plugin's own file now are users who stop getting updates later. Stop at Step 1 and fix the plugin repository first, also when someone asks for the entry today. |
+| "`acmelabs-15/<name>` is shorter and works on my machine." | Claude Code resolves it to an SSH remote, which fails for every user with no SSH key loaded. Write the full `https://` URL. |
+| "A version string tells users what they get." | The `latest` tag decides what installs, and a second copy of the version goes stale at the next release. Use `ref: latest` alone. |
+| "Listing it for Codex too costs nothing." | A Codex entry for a plugin with no `.codex-plugin/plugin.json` gives Codex users an install that does not work. List a host only when Step 1 shows its manifest. |
+| "The tag comes with the first release; I list the plugin now." | With no `latest` tag, every install of the entry fails. Add the entry after the first release. |
+| "The JSON looks right; validation is overkill." | One missing comma breaks the registry for every plugin in it. Run both Step 5 commands. |
+| "It works with `--plugin-dir`, so Codex works too." | Codex loads the plugin from a copy in its cache, through a different manifest. Try the branch in each host that lists the plugin. |
+| "A retired plugin only needs its entry removed." | Without `"<name>": null` in `renames`, a user who has it enabled gets no message that it was removed. Add the `null`. |
+| "The README can wait." | The README is how people find the plugins, so an entry with no row, or a row with no entry, tells them something false. Change the README in the same commit. |
 
 ## Red Flags
 
-- A `marketplace.json` in a plugin repository.
-- A `version` key in a registry entry.
-- A source with `github`, `owner/repo` shorthand or an SSH URL.
-- A `ref` other than `latest`, such as a branch name or `v1.2.0`.
-- An entry in only one registry file, for a plugin that has manifests for both hosts.
-- A plugin in a registry file with no row in **Plugins**, or the reverse.
-- A retired plugin with no `null` in `renames`, or with no row in **Retired**.
-- A commit in this repository for a release of a plugin.
+- A `marketplace.json` in a plugin repository
+- An entry added "for now", while the plugin repository still has its own marketplace file
+- A `version` key in a registry entry
+- A source with `github`, `owner/repo` shorthand or an SSH URL
+- A `ref` other than `latest`, such as a branch name or `v1.2.0`
+- An entry in only one registry file, for a plugin that has manifests for both hosts
+- A plugin in a registry file with no row in **Plugins**, or the reverse
+- A retired plugin with no `null` in `renames`, or with no row in **Retired**
+- A commit in this repository for a release of a plugin
 
 ## Verification
+
+After adding or changing a plugin:
 
 - [ ] `git ls-remote` shows a `latest` tag for the plugin repository.
 - [ ] At that tag, the plugin repository has no `marketplace.json` and has a `plugin.json` for each host it is listed for.
 - [ ] Each entry uses a full `https://` URL ending in `.git`, `ref: latest` and no `version` key.
 - [ ] The `name` and `description` are the same in both registry files, and the README row starts with that description.
 - [ ] `claude plugin validate . --strict` and `jq empty .agents/plugins/marketplace.json` exit 0.
-- [ ] For a retired plugin: no entry in either registry file, `"<name>": null` in `renames`, and a row in **Retired**.
 - [ ] After the merge, `claude plugin install <name>@acmelabs` (and `codex plugin add <name>@acmelabs` for Codex) installs the plugin.
+
+After retiring a plugin:
+
+- [ ] Neither registry file has an entry for it.
+- [ ] `renames` in `.claude-plugin/marketplace.json` maps it to `null`.
+- [ ] **Retired** in `README.md` has its row with the date and what users do instead, and the paragraph under it is true for every row.
+- [ ] `claude plugin validate . --strict` and `jq empty .agents/plugins/marketplace.json` exit 0.

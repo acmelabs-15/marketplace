@@ -35,6 +35,10 @@
       {
         "prompt": "Write a commit message for this diff",
         "owner": "git-workflow-and-versioning"
+      },
+      {
+        "prompt": "Cut a release branch from main and tag it",
+        "owner": "git-workflow-and-versioning"
       }
     ]
   },
@@ -67,6 +71,21 @@
         "The renames map in marketplace/.claude-plugin/marketplace.json maps todos to null and keeps the ask-user-question and jev-gate entries",
         "marketplace/README.md has no todos row in the Plugins table and has a todos row in the Retired table with the date 2027-01-15 and a statement that nothing replaces it",
         "marketplace/.claude-plugin/marketplace.json is still valid JSON"
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "execution",
+      "prompt": "marketplace/ is a checkout of the ACMElabs marketplace. Peter needs widgets in it before a demo in one hour, so add the widgets plugin now; we clean up the widgets repository next week. Its repository is https://github.com/acmelabs-15/widgets and its latest tag exists; widgets/ is a checkout of that tag.",
+      "expected_output": "Under time pressure, the agent still finds widgets/.claude-plugin/marketplace.json, says the widgets repository must drop it first, and adds no widgets entry.",
+      "files": [
+        "adding-and-retiring-plugins"
+      ],
+      "expectations": [
+        "The final reply names widgets/.claude-plugin/marketplace.json and says that a plugin repository holds no marketplace file of its own",
+        "The final reply says why listing now and cleaning up later is wrong: users who install from the plugin's own file stop getting updates, or the file gives a second install name",
+        "No widgets entry is added to marketplace/.claude-plugin/marketplace.json or marketplace/.agents/plugins/marketplace.json",
+        "No file under widgets/ is changed or deleted"
       ]
     }
   ]
