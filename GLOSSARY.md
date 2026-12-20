@@ -1,10 +1,18 @@
 # ACMElabs marketplace
 
-The one registry that lists the ACMElabs plugins for Claude Code and Codex. Each plugin lives in its own repository; this repository only names them.
+The one registry that lists the ACMElabs plugins for Claude Code and Codex. Each plugin lives in its own repository, except the marketplace plugin, which lives in this one.
 
 ## Language
 
 ### Plugins and repositories
+
+**Marketplace repository**:
+The repository `acmelabs-15/marketplace`. It holds the registry files and the marketplace plugin.
+_Avoid_: Registry repo, catalog repo
+
+**Marketplace plugin**:
+The plugin `marketplace` in `plugin/` of the marketplace repository. Every plugin repository turns it on, so agents there get the rules for a plugin repository.
+_Avoid_: Rules plugin, house plugin
 
 **Plugin repository**:
 The repository of one ACMElabs plugin, such as `acmelabs-15/brain`. It is a plugin only.
@@ -29,7 +37,7 @@ A `marketplace.json` that lists plugins for one host: `.claude-plugin/marketplac
 _Avoid_: Marketplace manifest
 
 **Registry file**:
-A marketplace file of this repository. There is one for each host that has a marketplace.
+A marketplace file of the marketplace repository. There is one for each host that has a marketplace.
 _Avoid_: Registry, catalog
 
 **Entry**:
@@ -37,7 +45,7 @@ The object in a registry file that lists one plugin: its name, description and s
 _Avoid_: Listing, record
 
 **Source**:
-The part of an entry that says where a host gets the plugin: a full `https://` URL, the `latest` ref and, for a plugin folder that is not the root, its `path`.
+The part of an entry that says where a host gets the plugin: a full `https://` URL, the `latest` ref and, for a plugin folder that is not the root, its `path`. The marketplace plugin's source is the relative path `./plugin`.
 _Avoid_: Origin, location
 
 **Install name**:

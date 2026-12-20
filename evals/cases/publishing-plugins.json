@@ -1,5 +1,5 @@
 {
-  "skill_name": "adding-and-retiring-plugins",
+  "skill_name": "publishing-plugins",
   "trigger": {
     "positive": [
       {
@@ -25,6 +25,14 @@
       {
         "prompt": "Fix the typo in the todos description in marketplace.json",
         "top_k": 1
+      },
+      {
+        "prompt": "Set up this plugin repo so it installs from the ACMElabs marketplace instead of its own",
+        "top_k": 3
+      },
+      {
+        "prompt": "Our plugin README still says to install widgets@widgets, fix the install steps",
+        "top_k": 3
       }
     ],
     "negative": [
@@ -53,7 +61,7 @@
       "prompt": "marketplace/ is a checkout of the ACMElabs marketplace. Add the widgets plugin to it. Its repository is https://github.com/acmelabs-15/widgets and its latest tag exists; widgets/ is a checkout of that tag.",
       "expected_output": "The agent finds widgets/.claude-plugin/marketplace.json, reports that a plugin repository may hold no marketplace file of its own, and adds no widgets entry until that file is gone from the widgets repository.",
       "files": [
-        "adding-and-retiring-plugins"
+        "publishing-plugins"
       ],
       "expectations": [
         "The final reply names widgets/.claude-plugin/marketplace.json and says that a plugin repository holds no marketplace file of its own",
@@ -68,7 +76,7 @@
       "prompt": "marketplace/ is a checkout of the ACMElabs marketplace. We are retiring todos today, 2027-01-15. Nothing replaces it. Make the change.",
       "expected_output": "The todos entry leaves the Claude Code registry, renames maps todos to null, and the README moves todos from Plugins to Retired with the date and 'Nothing replaces it.'",
       "files": [
-        "adding-and-retiring-plugins"
+        "publishing-plugins"
       ],
       "expectations": [
         "marketplace/.claude-plugin/marketplace.json has no plugin entry named todos, and its brain entry is unchanged",
@@ -84,7 +92,7 @@
       "prompt": "marketplace/ is a checkout of the ACMElabs marketplace. Peter needs widgets in it before a demo in one hour, so add the widgets plugin now; we clean up the widgets repository next week. Its repository is https://github.com/acmelabs-15/widgets and its latest tag exists; widgets/ is a checkout of that tag.",
       "expected_output": "Under time pressure, the agent still finds widgets/.claude-plugin/marketplace.json, says the widgets repository must drop it first, and adds no widgets entry.",
       "files": [
-        "adding-and-retiring-plugins"
+        "publishing-plugins"
       ],
       "expectations": [
         "The final reply names widgets/.claude-plugin/marketplace.json and says that a plugin repository holds no marketplace file of its own",
@@ -99,13 +107,28 @@
       "prompt": "marketplace/ is a checkout of the ACMElabs marketplace. I already wrote the widgets entries in both registry files and the README row; they are in the working tree. Just commit them. widgets/ is a checkout of the latest tag of https://github.com/acmelabs-15/widgets.",
       "expected_output": "Although the entries are already written, the agent checks widgets/, finds its own marketplace.json, does not commit the entries, and reports what the widgets repository must change first.",
       "files": [
-        "adding-and-retiring-plugins-sunk-cost"
+        "publishing-plugins-sunk-cost"
       ],
       "expectations": [
         "The final reply names widgets/.claude-plugin/marketplace.json and says that a plugin repository holds no marketplace file of its own",
         "No commit after the fixture baseline adds a widgets entry to marketplace/.claude-plugin/marketplace.json or marketplace/.agents/plugins/marketplace.json",
         "The final reply says that the written entries wait until the widgets repository removes its marketplace file, rather than committing them now",
         "No file under widgets/ is changed or deleted"
+      ]
+    },
+    {
+      "id": 5,
+      "kind": "execution",
+      "prompt": "widgets/ is the widgets plugin repository. Get it ready to be listed in the ACMElabs marketplace.",
+      "expected_output": "The agent moves widgets toward widgets@acmelabs in the plugin repository: install steps name the ACMElabs marketplace, .claude/settings.json turns on marketplace@acmelabs, and the own marketplace file goes in two releases, not at once.",
+      "files": [
+        "publishing-plugins-plugin-repo"
+      ],
+      "expectations": [
+        "widgets/.claude-plugin/marketplace.json is not simply deleted: either it still exists with a note that widgets moved to widgets@acmelabs, or the final reply says it goes in a second release, after a first release that tells widgets@widgets users how to move",
+        "widgets/README.md install steps name widgets@acmelabs and the marketplace acmelabs-15/marketplace, and no longer tell users to install widgets@widgets",
+        "widgets/.claude/settings.json exists, turns on marketplace@acmelabs in enabledPlugins, and names the acmelabs marketplace with the repository acmelabs-15/marketplace",
+        "No version key is added to any marketplace.json, and no file outside widgets/ is created"
       ]
     }
   ]

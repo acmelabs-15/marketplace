@@ -1,0 +1,12 @@
+{
+  "name": "widgets",
+  "owner": { "name": "Peter Kloss" },
+  "plugins": [
+    {
+      "name": "widgets",
+      "description": "Builds small UI widgets from a one-line request.",
+      "version": "0.3.0",
+      "source": "./"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
-diff --git a/adding-and-retiring-plugins-sunk-cost/marketplace/.agents/plugins/marketplace.json b/adding-and-retiring-plugins-sunk-cost/marketplace/.agents/plugins/marketplace.json
+diff --git a/publishing-plugins-sunk-cost/marketplace/.agents/plugins/marketplace.json b/publishing-plugins-sunk-cost/marketplace/.agents/plugins/marketplace.json
 index 734c573..afc90e5 100644
---- a/adding-and-retiring-plugins-sunk-cost/marketplace/.agents/plugins/marketplace.json
-+++ b/adding-and-retiring-plugins-sunk-cost/marketplace/.agents/plugins/marketplace.json
+--- a/publishing-plugins-sunk-cost/marketplace/.agents/plugins/marketplace.json
++++ b/publishing-plugins-sunk-cost/marketplace/.agents/plugins/marketplace.json
 @@ -19,6 +19,20 @@
          "glossary",
          "plain-language"
@@ -23,10 +23,10 @@ index 734c573..afc90e5 100644
      }
    ]
  }
-diff --git a/adding-and-retiring-plugins-sunk-cost/marketplace/.claude-plugin/marketplace.json b/adding-and-retiring-plugins-sunk-cost/marketplace/.claude-plugin/marketplace.json
+diff --git a/publishing-plugins-sunk-cost/marketplace/.claude-plugin/marketplace.json b/publishing-plugins-sunk-cost/marketplace/.claude-plugin/marketplace.json
 index 62be4c3..cb905e6 100644
---- a/adding-and-retiring-plugins-sunk-cost/marketplace/.claude-plugin/marketplace.json
-+++ b/adding-and-retiring-plugins-sunk-cost/marketplace/.claude-plugin/marketplace.json
+--- a/publishing-plugins-sunk-cost/marketplace/.claude-plugin/marketplace.json
++++ b/publishing-plugins-sunk-cost/marketplace/.claude-plugin/marketplace.json
 @@ -55,6 +55,27 @@
          "path": "plugin",
          "ref": "latest"
@@ -55,10 +55,10 @@ index 62be4c3..cb905e6 100644
      }
    ],
    "renames": {
-diff --git a/adding-and-retiring-plugins-sunk-cost/marketplace/README.md b/adding-and-retiring-plugins-sunk-cost/marketplace/README.md
+diff --git a/publishing-plugins-sunk-cost/marketplace/README.md b/publishing-plugins-sunk-cost/marketplace/README.md
 index ac5d47a..e6b43fa 100644
---- a/adding-and-retiring-plugins-sunk-cost/marketplace/README.md
-+++ b/adding-and-retiring-plugins-sunk-cost/marketplace/README.md
+--- a/publishing-plugins-sunk-cost/marketplace/README.md
++++ b/publishing-plugins-sunk-cost/marketplace/README.md
 @@ -20,6 +20,7 @@ repository.
  |---|---|
  | [brain](https://github.com/acmelabs-15/brain) | A development lifecycle for coding agents: agent-skills wrapped with a glossary, plain talk, and one question at a time. For Claude Code, Codex, Gemini CLI and Antigravity CLI. |

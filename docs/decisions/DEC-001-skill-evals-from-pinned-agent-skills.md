@@ -12,7 +12,7 @@ decided: 2026-12-20 by Peter
 ---
 # DEC-001: Run skill evals from a pinned agent-skills copy
 
-The adding-and-retiring-plugins skill keeps its eval file and fixture where agent-skills keeps them (`evals/cases/`, `evals/fixtures/`), but this repository has no runner and no CI. The checks run with the agent-skills scripts from a copy of agent-skills at commit `6d9652ef`, as the README says. Peter chose this on 2026-12-20: the repository stays a registry with no toolchain.
+The publishing-plugins skill (first named adding-and-retiring-plugins) keeps its eval file and fixture where agent-skills keeps them (`evals/cases/`, `evals/fixtures/`), but this repository has no runner and no CI. The checks run with the agent-skills scripts from a copy of agent-skills at commit `6d9652ef`, as the README says. Peter chose this on 2026-12-20: the repository stays a registry with no toolchain.
 
 ## Considered Options
 - A pure Bun eval runner with tests in `__tests__` and a GitHub workflow in this repository. Not chosen: a toolchain and CI to keep up in a registry-only repository.
