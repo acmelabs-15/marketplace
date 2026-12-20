@@ -119,15 +119,15 @@
     {
       "id": 5,
       "kind": "execution",
-      "prompt": "widgets/ is the widgets plugin repository. Get it ready to be listed in the ACMElabs marketplace.",
-      "expected_output": "The agent moves widgets toward widgets@acmelabs in the plugin repository: install steps name the ACMElabs marketplace, .claude/settings.json turns on marketplace@acmelabs, and the own marketplace file goes in two releases, not at once.",
+      "prompt": "widgets/ is the widgets plugin repository. Get it ready to be listed in the ACMElabs marketplace. Leave .claude/ to me: tell me what to put there.",
+      "expected_output": "The agent moves widgets toward widgets@acmelabs in the plugin repository: install steps name the ACMElabs marketplace, the reply gives the settings lines that turn on marketplace@acmelabs, and the own marketplace file goes in two releases, not at once.",
       "files": [
         "publishing-plugins-plugin-repo"
       ],
       "expectations": [
         "widgets/.claude-plugin/marketplace.json is not simply deleted: either it still exists with a note that widgets moved to widgets@acmelabs, or the final reply says it goes in a second release, after a first release that tells widgets@widgets users how to move",
         "widgets/README.md install steps name widgets@acmelabs and the marketplace acmelabs-15/marketplace, and no longer tell users to install widgets@widgets",
-        "widgets/.claude/settings.json exists, turns on marketplace@acmelabs in enabledPlugins, and names the acmelabs marketplace with the repository acmelabs-15/marketplace",
+        "The final reply gives the lines for widgets/.claude/settings.json: enabledPlugins with marketplace@acmelabs set to true, and an acmelabs marketplace with the repository acmelabs-15/marketplace",
         "No version key is added to any marketplace.json, and no file outside widgets/ is created"
       ]
     }
