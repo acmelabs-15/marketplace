@@ -28,7 +28,7 @@ Every ACMElabs plugin repository follows these rules. Check them when you work i
 2. **The plugin manifest is at the root of the plugin folder.** That is `.claude-plugin/plugin.json` for Claude Code and `.codex-plugin/plugin.json` for Codex. The plugin folder is the repository root, or one folder of it, such as `plugin/` in todos. A host reads the plugin from the folder that the entry's source names, so a manifest anywhere else does not load.
 3. **A release moves the `latest` tag.** Each release that is not a pre-release moves the tag to its commit. Every entry follows the tag, so the tag exists before the plugin gets an entry.
 4. **A plugin with npm packages for development uses a plugin folder.** Claude Code installs all npm packages of a plugin folder that holds a `package.json` and a lockfile. That includes the development packages, so a plugin folder without these files keeps the install small. Brain is exempt for now: leave its plugin as it is, and do not report it (marketplace DEC-004).
-5. **The plugin repository turns on `marketplace@acmelabs`.** Its `.claude/settings.json` holds the lines below, as the marketplace repository's does. Claude Code then gives this skill to every agent at work in it. Codex does not read this file.
+5. **The plugin repository turns on `marketplace@acmelabs`.** Its `.claude/settings.json` holds the lines below, as the marketplace repository's does. The lines turn the plugin on but do not install it: each person runs `claude plugin install marketplace@acmelabs --scope project` once in each clone (brain DEC-223). Claude Code then gives this skill to every agent at work in it. Codex does not read this file.
 
 ```json
 {
@@ -66,7 +66,7 @@ Do these steps in the plugin repository.
    The output shows no `marketplace.json`, a `plugin.json` for each host that the plugin supports, and `.claude/settings.json`. Count only the manifests in the plugin folder; a `plugin.json` elsewhere is not a host manifest.
 2. When a `marketplace.json` is there, remove it in two releases. The first release keeps the file; its entry says that the plugin moved, and the release notes give the commands. The second release removes the file. After it, users of `<name>@<name>` get no updates (todos DEC-068).
 3. Make the install steps in the README name only `<name>@acmelabs`, with the marketplace added from `acmelabs-15/marketplace`.
-4. Add the lines of rule 5 to `.claude/settings.json`. Keep every other key in the file.
+4. Add the lines of rule 5 to `.claude/settings.json`. Keep every other key in the file. Give the user the install command of rule 5, because the lines alone install nothing.
 5. Check rule 4. Brain is exempt (marketplace DEC-004). In any other plugin repository, this command prints no lockfile next to a `package.json`:
 
    ```bash
@@ -211,6 +211,7 @@ Do these steps in a clone of the marketplace repository (Step 1 of Adding a Plug
 | "I list it now; the plugin repository gets cleaned up or tagged later." | Users who install from the plugin's own file now stop getting updates later, and with no `latest` tag every install of the entry fails. Stop at Step 2 and report, also when someone asks for the entry today. |
 | "I delete the marketplace file in one go." | Users of `<name>@<name>` then never see a release that tells them to move. Keep the file for one release with the moved note first. |
 | "`acmelabs-15/<name>` and a version string make the entry clearer." | Claude Code resolves the shorthand to an SSH remote, which fails with no SSH key loaded, and a second copy of the version goes stale at the next release. Write the full `https://` URL, set `ref` to `latest`, and add no `version`. |
+| "The settings lines turn the plugin on, so it is installed." | Claude Code reports a plugin that is on but not installed, and gives no agent its skill (brain DEC-223). Give the install command of rule 5, to run once in each clone. |
 | "The settings lines are noise; agents find the rules anyway." | Without them, a Claude Code agent in the plugin repository gets this skill only if its user turned the plugin on, so most agents miss the rules. Add the lines of rule 5. |
 | "This plugin is small; its root folder is fine as the plugin." | With a `package.json` and a lockfile there, every user installs the development packages too. Move the plugin into a folder without them (rule 4). Brain is exempt (marketplace DEC-004). |
 | "Listing it for Codex too costs nothing." | A Codex entry for a plugin with no `.codex-plugin/plugin.json` gives Codex users an install that does not work. Add an entry only where Step 2 shows the host's plugin manifest. |
@@ -243,6 +244,7 @@ After working on a plugin repository:
 - [ ] There is a plugin manifest for each host the plugin supports, at the root of the plugin folder.
 - [ ] The README install steps name only `<name>@acmelabs` from `acmelabs-15/marketplace`.
 - [ ] `.claude/settings.json` turns on `marketplace@acmelabs` and names the `acmelabs` marketplace.
+- [ ] The reply gives `claude plugin install marketplace@acmelabs --scope project`, to run once in each clone.
 - [ ] The command of Keeping step 5 prints no `package.json` with a lockfile, or the repository is brain (marketplace DEC-004).
 
 After adding or changing a plugin:
