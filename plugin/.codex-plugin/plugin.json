@@ -1,0 +1,20 @@
+{
+  "name": "marketplace",
+  "version": "0.1.0",
+  "description": "Rules and steps for an ACMElabs plugin: keep its repository a plugin only, try a branch, get listed in the ACMElabs marketplace, and retire it.",
+  "author": {
+    "name": "Peter Kloss",
+    "url": "https://github.com/acmelabs-15"
+  },
+  "homepage": "https://github.com/acmelabs-15/marketplace",
+  "repository": "https://github.com/acmelabs-15/marketplace",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "marketplace",
+    "shortDescription": "Rules and steps for an ACMElabs plugin.",
+    "developerName": "Peter Kloss",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"]
+  }
+}

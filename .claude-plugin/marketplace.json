@@ -55,6 +55,24 @@
         "path": "plugin",
         "ref": "latest"
       }
+    },
+    {
+      "name": "marketplace",
+      "description": "Rules and steps for an ACMElabs plugin: keep its repository a plugin only, try a branch, get listed in the ACMElabs marketplace, and retire it.",
+      "author": {
+        "name": "Peter Kloss",
+        "email": "pkloss@gmail.com"
+      },
+      "homepage": "https://github.com/acmelabs-15/marketplace",
+      "repository": "https://github.com/acmelabs-15/marketplace",
+      "keywords": [
+        "skills",
+        "marketplace",
+        "plugins",
+        "claude-code",
+        "codex"
+      ],
+      "source": "./plugin"
     }
   ],
   "renames": {
