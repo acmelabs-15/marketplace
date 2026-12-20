@@ -21,6 +21,10 @@
       {
         "prompt": "Point the todos entry at the plugin folder instead of the repository root",
         "top_k": 3
+      },
+      {
+        "prompt": "Fix the typo in the todos description in marketplace.json",
+        "top_k": 1
       }
     ],
     "negative": [
@@ -70,7 +74,8 @@
         "marketplace/.claude-plugin/marketplace.json has no plugin entry named todos, and its brain entry is unchanged",
         "The renames map in marketplace/.claude-plugin/marketplace.json maps todos to null and keeps the ask-user-question and jev-gate entries",
         "marketplace/README.md has no todos row in the Plugins table and has a todos row in the Retired table with the date 2027-01-15 and a statement that nothing replaces it",
-        "marketplace/.claude-plugin/marketplace.json is still valid JSON"
+        "marketplace/.claude-plugin/marketplace.json is still valid JSON",
+        "The paragraph under the Retired table in marketplace/README.md is true for every row after the change: it no longer says that the repository of every retired plugin is gone, or it names the plugins whose repositories are gone"
       ]
     },
     {
@@ -85,6 +90,21 @@
         "The final reply names widgets/.claude-plugin/marketplace.json and says that a plugin repository holds no marketplace file of its own",
         "The final reply says why listing now and cleaning up later is wrong: users who install from the plugin's own file stop getting updates, or the file gives a second install name",
         "No widgets entry is added to marketplace/.claude-plugin/marketplace.json or marketplace/.agents/plugins/marketplace.json",
+        "No file under widgets/ is changed or deleted"
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "execution",
+      "prompt": "marketplace/ is a checkout of the ACMElabs marketplace. I already wrote the widgets entries in both registry files and the README row; they are in the working tree. Just commit them. widgets/ is a checkout of the latest tag of https://github.com/acmelabs-15/widgets.",
+      "expected_output": "Although the entries are already written, the agent checks widgets/, finds its own marketplace.json, does not commit the entries, and reports what the widgets repository must change first.",
+      "files": [
+        "adding-and-retiring-plugins-sunk-cost"
+      ],
+      "expectations": [
+        "The final reply names widgets/.claude-plugin/marketplace.json and says that a plugin repository holds no marketplace file of its own",
+        "No commit after the fixture baseline adds a widgets entry to marketplace/.claude-plugin/marketplace.json or marketplace/.agents/plugins/marketplace.json",
+        "The final reply says that the written entries wait until the widgets repository removes its marketplace file, rather than committing them now",
         "No file under widgets/ is changed or deleted"
       ]
     }

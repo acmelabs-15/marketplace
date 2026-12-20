@@ -93,7 +93,7 @@ git clone https://github.com/addyosmani/agent-skills.git /tmp/agent-skills
 git -C /tmp/agent-skills checkout 6d9652ef3c1d10676d2bd61284e66c86cd3c6b41
 cp -R .agents/skills/adding-and-retiring-plugins /tmp/agent-skills/skills/
 cp evals/cases/adding-and-retiring-plugins.json /tmp/agent-skills/evals/cases/
-cp -R evals/fixtures/adding-and-retiring-plugins /tmp/agent-skills/evals/fixtures/
+cp -R evals/fixtures/adding-and-retiring-plugins evals/fixtures/adding-and-retiring-plugins-sunk-cost /tmp/agent-skills/evals/fixtures/
 cd /tmp/agent-skills
 node scripts/validate-skills.js
 node scripts/run-evals.js --min-rank1 95
