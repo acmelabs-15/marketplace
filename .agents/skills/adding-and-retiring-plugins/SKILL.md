@@ -30,7 +30,7 @@ Every ACMElabs plugin repository follows these rules. Check them before you add 
 
 A plugin repository that still has its own marketplace file moves in its own repository first. Todos did it in two steps (DEC-068): one release with the file still there, whose entry tells `<name>@<name>` users how to move; then a release without the file. Users of `<name>@<name>` get no updates after the file goes.
 
-## Choose the Branch
+## Choose the Task
 
 ```
 What do you change?
@@ -134,7 +134,7 @@ Codex refuses a second marketplace with the name `acmelabs`, so the commands rem
 | "A version string tells users what they get." | The `latest` tag decides what installs, and a second copy of the version goes stale at the next release. Use `ref: latest` alone. |
 | "Listing it for Codex too costs nothing." | A Codex entry for a plugin with no `.codex-plugin/plugin.json` gives Codex users an install that does not work. List a host only when Step 1 shows its manifest. |
 | "The tag comes with the first release; I list the plugin now." | With no `latest` tag, every install of the entry fails. Add the entry after the first release. |
-| "The JSON looks right; validation is overkill." | One missing comma breaks the registry for every plugin in it. Run both Step 5 commands. |
+| "The JSON looks right; validation is overkill." | One missing comma breaks the registry file for every plugin in it. Run both Step 5 commands. |
 | "It works with `--plugin-dir`, so Codex works too." | Codex loads the plugin from a copy in its cache, through a different manifest. Try the branch in each host that lists the plugin. |
 | "A retired plugin only needs its entry removed." | Without `"<name>": null` in `renames`, a user who has it enabled gets no message that it was removed. Add the `null`. |
 | "The README can wait." | The README is how people find the plugins, so an entry with no row, or a row with no entry, tells them something false. Change the README in the same commit. |
