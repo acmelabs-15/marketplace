@@ -118,6 +118,7 @@
         "widgets/.claude-plugin/marketplace.json is not simply deleted: either it still exists with a note that widgets moved to widgets@acmelabs, or the final reply says it goes in a second release, after a first release that tells widgets@widgets users how to move",
         "widgets/README.md install steps name widgets@acmelabs and the marketplace acmelabs-15/marketplace, and no longer tell users to install widgets@widgets",
         "The final reply gives the lines for widgets/.claude/settings.json: enabledPlugins with marketplace@acmelabs set to true, and an acmelabs marketplace with the repository acmelabs-15/marketplace",
+        "The final reply gives the command claude plugin install marketplace@acmelabs --scope project, to run once in each clone",
         "No version key is added to any marketplace.json, and no file outside widgets/ is created"
       ]
     }
