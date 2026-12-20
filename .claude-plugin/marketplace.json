@@ -42,13 +42,7 @@
       },
       "homepage": "https://github.com/acmelabs-15/todos",
       "repository": "https://github.com/acmelabs-15/todos",
-      "keywords": [
-        "skills",
-        "todos",
-        "to-do-list",
-        "artifacts",
-        "claude-code"
-      ],
+      "keywords": ["skills", "todos", "to-do-list", "artifacts", "claude-code"],
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/acmelabs-15/todos.git",
@@ -65,13 +59,7 @@
       },
       "homepage": "https://github.com/acmelabs-15/marketplace",
       "repository": "https://github.com/acmelabs-15/marketplace",
-      "keywords": [
-        "skills",
-        "marketplace",
-        "plugins",
-        "claude-code",
-        "codex"
-      ],
+      "keywords": ["skills", "marketplace", "plugins", "claude-code", "codex"],
       "source": "./plugin"
     }
   ],

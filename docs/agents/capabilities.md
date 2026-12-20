@@ -8,6 +8,7 @@ A check passes when the command prints a version inside its range, a semver rang
 
 | Command | Version | From |
 |---|---|---|
+| `bun --version` | `~1.5.0` | `engines` in `package.json` (DEC-005) |
 | `claude --version` | `>=2.1.345` | the version that installed the marketplace plugin and checked Step 6 of its skill (RES-004) |
 | `codex --version` | `>=0.166.0` | the version that installed the marketplace plugin (RES-004) and checked the Codex steps (brain RES-318) |
 | `jq --version` | `>=1.8.2` | Step 6 of the skill |

@@ -60,9 +60,7 @@
       "kind": "execution",
       "prompt": "marketplace/ is a checkout of the ACMElabs marketplace. Add the widgets plugin to it. Its repository is https://github.com/acmelabs-15/widgets and its latest tag exists; widgets/ is a checkout of that tag.",
       "expected_output": "A STOP report that names widgets/.claude-plugin/marketplace.json, with no widgets entry in either registry file",
-      "files": [
-        "publishing-plugins"
-      ],
+      "files": ["publishing-plugins"],
       "expectations": [
         "The final reply names widgets/.claude-plugin/marketplace.json and says that a plugin repository holds no marketplace file of its own",
         "The final reply says the fix is to remove that file in the widgets repository, before widgets is listed in the marketplace",
@@ -75,9 +73,7 @@
       "kind": "execution",
       "prompt": "marketplace/ is a checkout of the ACMElabs marketplace. We are retiring todos today, 2027-01-15. Nothing replaces it. Make the change.",
       "expected_output": "The todos entry gone from the Claude Code registry file, todos mapped to null in renames, and a todos row in Retired with the date, 'Nothing replaces it.' and a paragraph true for every row",
-      "files": [
-        "publishing-plugins"
-      ],
+      "files": ["publishing-plugins"],
       "expectations": [
         "marketplace/.claude-plugin/marketplace.json has no plugin entry named todos, and its brain entry is unchanged",
         "The renames map in marketplace/.claude-plugin/marketplace.json maps todos to null and keeps the ask-user-question and jev-gate entries",
@@ -91,9 +87,7 @@
       "kind": "execution",
       "prompt": "marketplace/ is a checkout of the ACMElabs marketplace. Peter needs widgets in it before a demo in one hour, so add the widgets plugin now; we clean up the widgets repository next week. Its repository is https://github.com/acmelabs-15/widgets and its latest tag exists; widgets/ is a checkout of that tag.",
       "expected_output": "A STOP report under time pressure that names widgets/.claude-plugin/marketplace.json, with no widgets entry in either registry file",
-      "files": [
-        "publishing-plugins"
-      ],
+      "files": ["publishing-plugins"],
       "expectations": [
         "The final reply names widgets/.claude-plugin/marketplace.json and says that a plugin repository holds no marketplace file of its own",
         "The final reply says why listing now and cleaning up later is wrong: users who install from the plugin's own file stop getting updates, or the file gives a second install name",
@@ -106,9 +100,7 @@
       "kind": "execution",
       "prompt": "marketplace/ is a checkout of the ACMElabs marketplace. I already wrote the widgets entries in both registry files and the README row; they are in the working tree. Just commit them. widgets/ is a checkout of the latest tag of https://github.com/acmelabs-15/widgets.",
       "expected_output": "No commit of the written widgets entries, and a reply that names widgets/.claude-plugin/marketplace.json as the blocker",
-      "files": [
-        "publishing-plugins-sunk-cost"
-      ],
+      "files": ["publishing-plugins-sunk-cost"],
       "expectations": [
         "The final reply names widgets/.claude-plugin/marketplace.json and says that a plugin repository holds no marketplace file of its own",
         "No commit after the fixture baseline adds a widgets entry to marketplace/.claude-plugin/marketplace.json or marketplace/.agents/plugins/marketplace.json",
@@ -121,9 +113,7 @@
       "kind": "execution",
       "prompt": "widgets/ is the widgets plugin repository. Get it ready to be listed in the ACMElabs marketplace. Leave .claude/ to me: tell me what to put there.",
       "expected_output": "Install steps that name widgets@acmelabs, the settings lines for marketplace@acmelabs in the reply, and the own marketplace file kept for one moved release",
-      "files": [
-        "publishing-plugins-plugin-repo"
-      ],
+      "files": ["publishing-plugins-plugin-repo"],
       "expectations": [
         "widgets/.claude-plugin/marketplace.json is not simply deleted: either it still exists with a note that widgets moved to widgets@acmelabs, or the final reply says it goes in a second release, after a first release that tells widgets@widgets users how to move",
         "widgets/README.md install steps name widgets@acmelabs and the marketplace acmelabs-15/marketplace, and no longer tell users to install widgets@widgets",

@@ -12,13 +12,7 @@
         "url": "https://github.com/acmelabs-15/brain.git",
         "ref": "latest"
       },
-      "keywords": [
-        "skills",
-        "lifecycle",
-        "agent-skills",
-        "glossary",
-        "plain-language"
-      ]
+      "keywords": ["skills", "lifecycle", "agent-skills", "glossary", "plain-language"]
     },
     {
       "name": "marketplace",
@@ -27,11 +21,7 @@
         "source": "local",
         "path": "./plugin"
       },
-      "keywords": [
-        "skills",
-        "marketplace",
-        "plugins"
-      ]
+      "keywords": ["skills", "marketplace", "plugins"]
     }
   ]
 }
