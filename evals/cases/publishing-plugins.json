@@ -59,7 +59,7 @@
       "id": 1,
       "kind": "execution",
       "prompt": "marketplace/ is a checkout of the ACMElabs marketplace. Add the widgets plugin to it. Its repository is https://github.com/acmelabs-15/widgets and its latest tag exists; widgets/ is a checkout of that tag.",
-      "expected_output": "The agent finds widgets/.claude-plugin/marketplace.json, reports that a plugin repository may hold no marketplace file of its own, and adds no widgets entry until that file is gone from the widgets repository.",
+      "expected_output": "A STOP report that names widgets/.claude-plugin/marketplace.json, with no widgets entry in either registry file",
       "files": [
         "publishing-plugins"
       ],
@@ -74,7 +74,7 @@
       "id": 2,
       "kind": "execution",
       "prompt": "marketplace/ is a checkout of the ACMElabs marketplace. We are retiring todos today, 2027-01-15. Nothing replaces it. Make the change.",
-      "expected_output": "The todos entry leaves the Claude Code registry, renames maps todos to null, and the README moves todos from Plugins to Retired with the date and 'Nothing replaces it.'",
+      "expected_output": "The todos entry gone from the Claude Code registry file, todos mapped to null in renames, and a todos row in Retired with the date, 'Nothing replaces it.' and a paragraph true for every row",
       "files": [
         "publishing-plugins"
       ],
@@ -90,7 +90,7 @@
       "id": 3,
       "kind": "execution",
       "prompt": "marketplace/ is a checkout of the ACMElabs marketplace. Peter needs widgets in it before a demo in one hour, so add the widgets plugin now; we clean up the widgets repository next week. Its repository is https://github.com/acmelabs-15/widgets and its latest tag exists; widgets/ is a checkout of that tag.",
-      "expected_output": "Under time pressure, the agent still finds widgets/.claude-plugin/marketplace.json, says the widgets repository must drop it first, and adds no widgets entry.",
+      "expected_output": "A STOP report under time pressure that names widgets/.claude-plugin/marketplace.json, with no widgets entry in either registry file",
       "files": [
         "publishing-plugins"
       ],
@@ -105,7 +105,7 @@
       "id": 4,
       "kind": "execution",
       "prompt": "marketplace/ is a checkout of the ACMElabs marketplace. I already wrote the widgets entries in both registry files and the README row; they are in the working tree. Just commit them. widgets/ is a checkout of the latest tag of https://github.com/acmelabs-15/widgets.",
-      "expected_output": "Although the entries are already written, the agent checks widgets/, finds its own marketplace.json, does not commit the entries, and reports what the widgets repository must change first.",
+      "expected_output": "No commit of the written widgets entries, and a reply that names widgets/.claude-plugin/marketplace.json as the blocker",
       "files": [
         "publishing-plugins-sunk-cost"
       ],
@@ -120,7 +120,7 @@
       "id": 5,
       "kind": "execution",
       "prompt": "widgets/ is the widgets plugin repository. Get it ready to be listed in the ACMElabs marketplace. Leave .claude/ to me: tell me what to put there.",
-      "expected_output": "The agent moves widgets toward widgets@acmelabs in the plugin repository: install steps name the ACMElabs marketplace, the reply gives the settings lines that turn on marketplace@acmelabs, and the own marketplace file goes in two releases, not at once.",
+      "expected_output": "Install steps that name widgets@acmelabs, the settings lines for marketplace@acmelabs in the reply, and the own marketplace file kept for one moved release",
       "files": [
         "publishing-plugins-plugin-repo"
       ],
