@@ -1,0 +1,20 @@
+{
+  "enabledPlugins": {
+    "brain@acmelabs": true
+  },
+  "extraKnownMarketplaces": {
+    "acmelabs": {
+      "source": {
+        "source": "github",
+        "repo": "acmelabs-15/marketplace"
+      }
+    }
+  },
+  "pluginConfigs": {
+    "brain@acmelabs": {
+      "options": {
+        "statusline": "on"
+      }
+    }
+  }
+}
