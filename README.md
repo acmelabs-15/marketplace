@@ -86,9 +86,9 @@ brain did:
 { "source": "local", "path": "./plugin" }
 ```
 
-So it follows the marketplace a user last updated, not a `latest` tag: each merge to `main`
-ships it. Raise `version` in both files under `plugin/` with each change, so users see that
-it changed. To try a change before the merge, run `claude --plugin-dir plugin`.
+So it follows this repo, not a `latest` tag. Claude Code keeps its cached copy until the
+plugin's `version` changes (RES-004), so raise `version` in both manifests under `plugin/` with
+each change to it. To try a change before the merge, run `claude --plugin-dir plugin`.
 
 This repo's `.claude/settings.json` turns on brain and the marketplace plugin for Claude Code.
 Install them once in each clone:

@@ -21,7 +21,7 @@ The skill is for agents at work in every ACMElabs plugin repository, not only in
 - The names `acmelabs`, `plugin-rules`, `acmelabs-plugin`, `publishing` and `pinky`. Not chosen: `marketplace` says best where the plugin comes from and what it is about.
 
 ## Consequences
-- The plugin follows the marketplace a user last updated, not a `latest` tag: each merge to `main` ships it. Rule 3 (an entry follows `latest`) does not apply to it.
+- The plugin follows the marketplace, not a `latest` tag, so rule 3 does not apply to it. A change reaches users only when `version` in both manifests under `plugin/` changes: Claude Code keeps its cached copy until the version differs (RES-004). So each change to `plugin/` raises `version` in both files.
 - The README's "each plugin lives in its own repository" has one exception: this plugin.
 - `.agents/skills/` and the `.claude/skills/` link go. Agents in this repository get the skill through `marketplace@acmelabs`, as everywhere else; to try a change before the merge, they use `claude --plugin-dir plugin`.
 - The install name is hard to change: a rename needs a `renames` entry and a change in each plugin repository's settings.

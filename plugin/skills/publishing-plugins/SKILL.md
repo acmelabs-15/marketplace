@@ -39,7 +39,7 @@ Every ACMElabs plugin repository follows these rules. Check them when you work i
 }
 ```
 
-The `marketplace` plugin itself is the one exception to rules 1 and 3. It lives in `plugin/` of the marketplace repository, both registry files list it with a relative path, and each merge to `main` ships it (DEC-003).
+The `marketplace` plugin itself is the one exception to rules 1 and 3. It lives in `plugin/` of the marketplace repository, and both registry files list it with a relative path. It has no `latest` tag: a change to it reaches users when `version` in both of its plugin manifests goes up (DEC-003).
 
 ## Choose the Task
 
