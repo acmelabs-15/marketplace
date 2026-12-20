@@ -20,6 +20,7 @@ repository.
 |---|---|
 | [brain](https://github.com/acmelabs-15/brain) | A development lifecycle for coding agents: agent-skills wrapped with a glossary, plain talk, and one question at a time. For Claude Code, Codex, Gemini CLI and Antigravity CLI. |
 | [todos](https://github.com/acmelabs-15/todos) | Keeps a to-do list as one interactive claude.ai page that you and Claude both change, in any chat or by voice. For Claude Code and the Claude app only. |
+| [marketplace](plugin) | Rules and steps for an ACMElabs plugin: keep its repository a plugin only, try a branch, get listed in the ACMElabs marketplace, and retire it. For Claude Code and Codex. |
 
 ### Retired
 
@@ -34,7 +35,10 @@ that it was removed.
 
 ## How this repo works
 
-Each plugin lives in its own repository. This repo carries one registry file per host:
+Each plugin lives in its own repository, and that repository is a plugin only. It holds no
+marketplace file of its own, so Claude Code and Codex install it only as `<name>@acmelabs`
+(brain DEC-222, todos DEC-068). The one exception is the `marketplace` plugin, which lives in
+`plugin/` of this repo (see below). This repo carries one registry file per host:
 
 | File | Host |
 |:--|:--|
@@ -65,3 +69,52 @@ needs no commit to publish one.
 
 No entry carries a version string. The tag decides what installs, and a second copy of the
 version here would go stale the moment a release ran.
+
+## The marketplace plugin
+
+`plugin/` holds the plugin `marketplace`. Its skill
+[publishing-plugins](plugin/skills/publishing-plugins/SKILL.md) gives the rules for a plugin
+repository and the steps to try a branch, add an entry and retire a plugin. Every ACMElabs
+plugin repository turns it on in its `.claude/settings.json`, so an agent at work there gets
+the rules (DEC-003). [GLOSSARY.md](GLOSSARY.md) defines the words it uses.
+
+Both registry files list it with a relative path, as the old marketplace files of todos and
+brain did:
+
+```json
+"source": "./plugin"
+{ "source": "local", "path": "./plugin" }
+```
+
+So it follows this repo, not a `latest` tag. Claude Code keeps its cached copy until the
+plugin's `version` changes (RES-004), so raise `version` in both manifests under `plugin/` with
+each change to it. To try a change before the merge, run `claude --plugin-dir plugin`.
+
+This repo's `.claude/settings.json` turns on brain and the marketplace plugin for Claude Code.
+Install them once in each clone:
+
+```bash
+claude plugin install brain@acmelabs --scope project
+claude plugin install marketplace@acmelabs --scope project
+```
+
+### Check the skill
+
+This repo has no toolchain, so the skill's checks run with the
+[agent-skills](https://github.com/addyosmani/agent-skills) scripts at commit `6d9652ef`
+(DEC-001). They need Node.js:
+
+```bash
+git clone https://github.com/addyosmani/agent-skills.git /tmp/agent-skills
+git -C /tmp/agent-skills checkout 6d9652ef3c1d10676d2bd61284e66c86cd3c6b41
+cp -R plugin/skills/publishing-plugins /tmp/agent-skills/skills/
+cp evals/cases/publishing-plugins.json /tmp/agent-skills/evals/cases/
+cp -R evals/fixtures/publishing-plugins* /tmp/agent-skills/evals/fixtures/
+cd /tmp/agent-skills
+node scripts/validate-skills.js
+node scripts/run-evals.js --min-rank1 95
+node scripts/run-evals.js --behavioral publishing-plugins
+```
+
+The last command runs headless Claude sessions and spends tokens. Run it in a container or
+VM with no credentials that matter.

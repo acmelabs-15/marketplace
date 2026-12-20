@@ -1,0 +1,69 @@
+diff --git a/publishing-plugins-sunk-cost/marketplace/.agents/plugins/marketplace.json b/publishing-plugins-sunk-cost/marketplace/.agents/plugins/marketplace.json
+index 734c573..afc90e5 100644
+--- a/publishing-plugins-sunk-cost/marketplace/.agents/plugins/marketplace.json
++++ b/publishing-plugins-sunk-cost/marketplace/.agents/plugins/marketplace.json
+@@ -19,6 +19,20 @@
+         "glossary",
+         "plain-language"
+       ]
++    },
++    {
++      "name": "widgets",
++      "description": "Builds small UI widgets from a one-line request.",
++      "source": {
++        "source": "url",
++        "url": "https://github.com/acmelabs-15/widgets.git",
++        "ref": "latest"
++      },
++      "keywords": [
++        "skills",
++        "widgets",
++        "ui"
++      ]
+     }
+   ]
+ }
+diff --git a/publishing-plugins-sunk-cost/marketplace/.claude-plugin/marketplace.json b/publishing-plugins-sunk-cost/marketplace/.claude-plugin/marketplace.json
+index 62be4c3..cb905e6 100644
+--- a/publishing-plugins-sunk-cost/marketplace/.claude-plugin/marketplace.json
++++ b/publishing-plugins-sunk-cost/marketplace/.claude-plugin/marketplace.json
+@@ -55,6 +55,27 @@
+         "path": "plugin",
+         "ref": "latest"
+       }
++    },
++    {
++      "name": "widgets",
++      "description": "Builds small UI widgets from a one-line request.",
++      "author": {
++        "name": "Peter Kloss",
++        "email": "pkloss@gmail.com"
++      },
++      "homepage": "https://github.com/acmelabs-15/widgets",
++      "repository": "https://github.com/acmelabs-15/widgets",
++      "keywords": [
++        "skills",
++        "widgets",
++        "ui",
++        "claude-code"
++      ],
++      "source": {
++        "source": "url",
++        "url": "https://github.com/acmelabs-15/widgets.git",
++        "ref": "latest"
++      }
+     }
+   ],
+   "renames": {
+diff --git a/publishing-plugins-sunk-cost/marketplace/README.md b/publishing-plugins-sunk-cost/marketplace/README.md
+index ac5d47a..e6b43fa 100644
+--- a/publishing-plugins-sunk-cost/marketplace/README.md
++++ b/publishing-plugins-sunk-cost/marketplace/README.md
+@@ -20,6 +20,7 @@ repository.
+ |---|---|
+ | [brain](https://github.com/acmelabs-15/brain) | A development lifecycle for coding agents: agent-skills wrapped with a glossary, plain talk, and one question at a time. For Claude Code, Codex, Gemini CLI and Antigravity CLI. |
+ | [todos](https://github.com/acmelabs-15/todos) | Keeps a to-do list as one interactive claude.ai page that you and Claude both change, in any chat or by voice. For Claude Code and the Claude app only. |
++| [widgets](https://github.com/acmelabs-15/widgets) | Builds small UI widgets from a one-line request. For Claude Code and Codex. |
+ 
+ ### Retired
+ 

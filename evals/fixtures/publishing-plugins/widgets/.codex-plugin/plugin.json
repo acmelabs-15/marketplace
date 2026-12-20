@@ -1,0 +1,5 @@
+{
+  "name": "widgets",
+  "version": "0.3.0",
+  "description": "Builds small UI widgets from a one-line request."
+}

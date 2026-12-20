@@ -19,6 +19,19 @@
         "glossary",
         "plain-language"
       ]
+    },
+    {
+      "name": "marketplace",
+      "description": "Rules and steps for an ACMElabs plugin: keep its repository a plugin only, try a branch, get listed in the ACMElabs marketplace, and retire it.",
+      "source": {
+        "source": "local",
+        "path": "./plugin"
+      },
+      "keywords": [
+        "skills",
+        "marketplace",
+        "plugins"
+      ]
     }
   ]
 }

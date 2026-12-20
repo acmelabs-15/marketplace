@@ -1,0 +1,7 @@
+{
+  "name": "widgets",
+  "version": "0.3.0",
+  "description": "Builds small UI widgets from a one-line request.",
+  "author": { "name": "Peter Kloss" },
+  "repository": "https://github.com/acmelabs-15/widgets"
+}
